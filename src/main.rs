@@ -51,7 +51,7 @@ async fn main() -> anyhow::Result<()> {
     let config: Config = toml::from_str(&String::from_utf8_lossy(&std::fs::read(config_path)?))?;
 
     let message = if args.command {
-        if args.args.len() < 1 {
+        if args.args.is_empty() {
             panic!("must provide at least 1 argument when using -c");
         }
         let cmd_str = args.args.join(" ");
@@ -60,11 +60,11 @@ async fn main() -> anyhow::Result<()> {
             .status()
             .await?;
         if cmd_status.success() {
-            format!("command '{}' succeeded", &cmd_str)
+            format!("command '{}' succeeded", cmd_str)
         } else {
             format!(
                 "command '{}' failed with exit code {}",
-                &cmd_str,
+                cmd_str,
                 cmd_status.code().unwrap_or_default()
             )
         }
