@@ -2,8 +2,10 @@
 name = "pingme"
 version = "0.1.0"
 edition = "2021"
-
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+description = "Ping yourself using Pushover notifications"
+license = "Apache-2.0"
+repository = "https://github.com/oko/pingme"
+readme = "README.md"
 
 [dependencies]
 serde = {version = "^1.0", features=["derive"]}
