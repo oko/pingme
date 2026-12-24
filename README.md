@@ -24,6 +24,11 @@ cargo install --path .
 
 ### Configuration
 
+The config file has two keys:
+
+- `app_token`: the API token of your Pushover application. Find it on the application's page in the Pushover dashboard.
+- `user_token`: your Pushover user key, shown on the Pushover dashboard after you log in. To send to a Delivery Group, use the group key instead.
+
 Generate your config file more or less like so:
 
 ```
@@ -33,7 +38,11 @@ user_token = "$USER_TOKEN"
 EOF
 ```
 
-If you're on Windows, your config will be at `%APPDATA%\pingme.toml` instead and a modified version of the above to work in Powershell.
+If you're on Windows, your config will be at `%APPDATA%\pingme.toml` instead. Create a file with the same contents there.
+
+To use a config file at a different path, pass `-C <path>` (or `--config <path>`).
+
+The config file contains your Pushover credentials. Do not commit it to a repository.
 
 ### Execution
 
